@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Política de Privacidade — Swap Tech</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0f0e13;
+      --card-dark: #1a1721;
+      --purple: #7b2cff;
+      --purple-light: #a874ff;
+      --border-glow: 0 0 10px rgba(123,44,255,0.5);
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: #fff;
+      font-family: "Inter", sans-serif;
+    }
+
+    /* HEADER */
+    .page-title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 40px;
+      color: var(--purple-light);
+      text-shadow: 0 0 10px rgba(123,44,255,0.4);
+    }
+
+    /* CARD */
+    .policy-card {
+      background: var(--card-dark);
+      border-radius: 16px;
+      padding: 22px;
+      border: 1px solid #2c2734;
+      width: 90%;
+      margin: 20px auto;
+      transition: 0.3s;
+      box-shadow: var(--border-glow);
+    }
+
+    .policy-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 15px rgba(123,44,255,0.7);
+    }
+
+    /* ACCORDION */
+    .accordion-button {
+      background: var(--card-dark) !important;
+      color: #fff !important;
+      border-radius: 10px !important;
+      border: 1px solid #2d2637 !important;
+    }
+
+    .accordion-button:not(.collapsed) {
+      color: var(--purple-light) !important;
+      box-shadow: 0 0 15px rgba(123,44,255,0.6);
+    }
+
+    .accordion-item {
+      background: transparent;
+      border: none;
+    }
+
+    /* SIDEBAR */
+    #sideMenu {
+      width: 260px;
+      height: 100vh;
+      background: #1a122bca;
+      position: fixed;
+      top: 0;
+      left: -260px;
+      backdrop-filter: blur(10px);
+      transition: .4s;
+      padding-top: 80px;
+      border-right: 2px solid var(--purple);
+      z-index: 999;
+    }
+
+    #sideMenu.active { left: 0; }
+
+    #sideMenu a {
+      display: block;
+      padding: 14px 25px;
+      color: #fff;
+      font-size: 1.1rem;
+      text-decoration: none;
+      border-bottom: 1px solid #2f2450;
+    }
+
+    #sideMenu a:hover {
+      background: #2b1e4f;
+      color: var(--purple-light);
+    }
+
+    .menu-toggle-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: var(--card-dark);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #372d48;
+      cursor: pointer;
+      box-shadow: var(--border-glow);
+      z-index: 1000;
+      color: var(--purple-light);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      color: #bbb;
+      border-top: 1px solid #2d2637;
+    }
+
+    /* PDF Button */
+    .pdf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--purple);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 600;
+      margin-left: 20px;
+      margin-bottom: 25px;
+      box-shadow: var(--border-glow);
+      transition: 0.3s;
+    }
+
+    .pdf-btn:hover {
+      background: var(--purple-light);
+      transform: scale(1.04);
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR BUTTON -->
+<div class="menu-toggle-btn" onclick="toggleMenu()">
+  <i class="bi bi-list"></i>
+</div>
+
+<!-- SIDEBAR -->
+<div id="sideMenu">
+  <a href="home.html"><i class="bi bi-house"></i> Início</a>
+  <a href="#"><i class="bi bi-gear"></i> Editor</a>
+  <a href="#"><i class="bi bi-shield-lock"></i> Segurança</a>
+  <a href="#"><i class="bi bi-info-circle"></i> Sobre</a>
+  <a href="home.html"><i class="bi bi-door-open"></i> Sair</a>
+</div>
+
+<h1 class="page-title"><i class="bi bi-lock-fill"></i> Política de Privacidade</h1>
+
+<!-- PDF BUTTON -->
+<button class="pdf-btn" onclick="window.print()">
+  <i class="bi bi-filetype-pdf"></i> Baixar PDF
+</button>
+
+<!-- ACCORDION -->
+<div class="accordion w-75 mx-auto" id="policyAccordion">
+
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#item1">
+        <i class="bi bi-pin-angle-fill me-2 text-danger"></i> Coleta de Informações
+      </button>
+    </h2>
+    <div id="item1" class="accordion-collapse collapse show">
+      <div class="accordion-body">Coletamos informações fornecidas diretamente por você, como nome, e-mail e preferências de uso.</div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#item2">
+        <i class="bi bi-lock-fill me-2 text-warning"></i> Uso das Informações
+      </button>
+    </h2>
+    <div id="item2" class="accordion-collapse collapse">
+      <div class="accordion-body">Utilizamos seus dados para melhorar conteúdos, serviços e enviar atualizações relevantes.</div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#item3">
+        <i class="bi bi-shield-fill-check me-2 text-info"></i> Proteção de Dados
+      </button>
+    </h2>
+    <div id="item3" class="accordion-collapse collapse">
+      <div class="accordion-body">Implementamos medidas de segurança para proteger suas informações contra acessos não autorizados.</div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#item4">
+        <i class="bi bi-envelope-fill me-2 text-primary"></i> Contato
+      </button>
+    </h2>
+    <div id="item4" class="accordion-collapse collapse">
+      <div class="accordion-body">Dúvidas? Fale conosco via e-mail: suporte@swaptech.com</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2025 Swap Tech — Todos os direitos reservados.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function toggleMenu(){
+    document.getElementById("sideMenu").classList.toggle("active");
+  }
+</script>
+</body>
+</html>

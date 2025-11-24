@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo — SwapTech (Final)</title>
+
+  <!-- BOOTSTRAP -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg:#0d0d0f;
+      --panel:#18181c;
+      --muted:#9aa0ad;
+      --purple-1:#6d28d9;
+      --purple-2:#a855f7;
+    }
+
+    body {
+      background: radial-gradient(1100px 600px at 10% 10%, rgba(109,40,217,0.035), transparent 8%), var(--bg);
+      color: #eef0fb;
+      font-family: "Inter", system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: linear-gradient(90deg,var(--purple-1),var(--purple-2));
+      border-bottom: 1px solid rgba(59, 39, 39, 0.03);
+      padding: 10px 20px;
+    }
+    .navbar-brand { color:#fff; font-weight:800; letter-spacing:0.3px;}
+    .nav-link{ color: rgba(255,255,255,0.92); }
+    .nav-link:hover{ color:#fff; }
+
+    .search-box input {
+      background: rgba(255,255,255,0.06);
+      border: 0; color:#fff;
+      border-radius: 8px; padding:9px 14px 9px 42px; width:100%;
+    }
+    .search-box i { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#fff; opacity:0.85; }
+
+    /* avatar in top */
+    .top-avatar { width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,0.08); }
+
+    /* overlay search */
+    #searchOverlay { position:fixed; inset:0; background: rgba(0,0,0,0.8); display:none; backdrop-filter: blur(5px); z-index:1050; padding-top:80px; }
+    #searchOverlay.active{ display:block; }
+    .overlay-box { max-width:900px; margin:20px auto; background:var(--panel); border-radius:14px; padding:22px; border:1px solid rgba(255,255,255,0.03); box-shadow:0 20px 60px rgba(104,33,245,0.08); }
+
+    /* catalog / carousels */
+    .container-main { max-width:1200px; margin:26px auto; padding:0 18px 80px; }
+    .catalog-section { margin-top:30px; padding:8px 0; transition:opacity .35s ease, transform .35s ease; }
+    .catalog-section.hidden { opacity:0; transform:translateY(18px); height:0; overflow:hidden; padding:0; margin:0; }
+
+/* carousel content */
+.carousel-content {
+  display: flex;
+  gap: 20px; /* espaço entre os cards */
+  overflow-x: auto;
+  padding: 12px 0; /* só padding vertical */
+  scroll-behavior: smooth;
+  position: relative;
+}
+
+.carousel-title {
+  position: relative;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.carousel-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 50px;          /* comprimento da barra */
+  height: 4px;           /* espessura da barra */
+  background-color: #a855f7; /* cor de destaque */
+  border-radius: 2px;
+}
+
+ 
+/* scrollbar customizada */
+.carousel-content::-webkit-scrollbar {
+  height: 6px;
+}
+
+.carousel-content::-webkit-scrollbar-track {
+  background: transparent; /* fundo transparente */
+}
+
+.carousel-content::-webkit-scrollbar-thumb {
+  background: rgba(123, 96, 96, 0.15);
+  border-radius: 4px;
+}
+
+/* cards */
+.carousel-item-card {
+  min-width: 180px;
+  height: 240px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.05);
+  overflow: hidden;
+  flex: 0 0 auto;
+  transition: transform .22s ease, box-shadow .22s ease;
+  background: var(--panel);
+  display: block; /* necessário para o <a> se comportar como card */
+  text-decoration: none; /* remove underline */
+  color: inherit; /* mantém a cor do texto */
+  cursor: pointer; /* mostra que é clicável */
+}
+
+/* imagens dentro do card */
+.carousel-item-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: transform 0.3s ease;
+}
+
+.carousel-item-card .card-info {
+  transition: background 0.3s ease;
+}
+
+.carousel-item-card:hover {
+  transform: scale(1.05); /* Leve zoom */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); /* Sombra mais destacada */
+}
+
+.carousel-item-card:hover img {
+  transform: scale(1.1); /* Zoom na imagem */
+}
+
+.carousel-item-card:hover .card-info {
+  background: rgba(0, 0, 0, 0.5); /* Fundo um pouco mais escuro */
+}
+
+
+
+
+
+    /* responsive tweaks */
+    @media (max-width:900px){
+      .carousel-item-card{ min-width:150px; height:200px; }
+      .overlay-box{ margin:12px; padding:18px;}
+    }
+
+    /* small fade animation helper */
+    .fade-in { animation: fadeIn .35s ease both; }
+    @keyframes fadeIn { from{ opacity:0; transform: translateY(12px);} to{ opacity:1; transform:none; } }
+
+    /* dropdown category style */
+    .dropdown-menu { background: #141217; border:1px solid rgba(255,255,255,0.04); }
+    .dropdown-item { color:#e6e6ee; }
+    .dropdown-item:hover{ background: rgba(168,85,247,0.06); color:#fff; }
+
+    .bubble {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.2;
+  background: linear-gradient(45deg, #6d28d9, #a855f7);
+  animation: floatUp 15s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0.5); }
+  100% { transform: translateY(-50px) scale(1); }
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg">
+    <a class="navbar-brand me-3" href="Inicio.html">SwapTech</a>
+
+    <button class="navbar-toggler bg-white border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav me-3">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" href="#">Categorias</a>
+          <ul class="dropdown-menu" id="categoriesDropdown">
+            <!-- categories inserted by JS -->
+            <li><a class="dropdown-item cat-select" href="#" data-cat="todos">Todos</a></li>
+            <li><hr class="dropdown-divider"></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="search-box position-relative flex-grow-1 me-3" onclick="openSearch()">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Pesquisar cursos..." readonly>
+      </div>
+
+     <div class="d-flex gap-3 align-items-center ms-auto">
+  <a href="perfil.html" target="_blank">
+    <img src="https://img.freepik.com/vetores-premium/imagem-de-perfil-de-avatar-de-homem-ilustracao-vetorial-eps10_268834-1913.jpg" 
+         alt="avatar" 
+         class="top-avatar">
+  </a>
+</div>
+
+    </div>
+  </nav>
+
+  <!-- SEARCH OVERLAY -->
+  <div id="searchOverlay">
+    <div class="overlay-box">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">🔍 Busca Avançada</h4>
+        <button class="btn btn-sm btn-outline-light" onclick="closeSearch()">Fechar</button>
+      </div>
+
+      <input id="overlaySearchInput" type="text" class="form-control mb-3" placeholder="Pesquisar cursos, categorias..." style="background:#111; border:1px solid rgba(255,255,255,0.04); color:#fff">
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <select id="overlayLevel" class="form-select" style="background:#111; color:#fff; border:1px solid rgba(255,255,255,0.04)">
+            <option value="">Nível</option>
+            <option>Iniciante</option>
+            <option>Intermediário</option>
+            <option>Avançado</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <select id="overlayDuration" class="form-select" style="background:#111; color:#fff; border:1px solid rgba(255,255,255,0.04)">
+            <option value="">Duração</option>
+            <option value="0-5">&le; 5h</option>
+            <option value="6-15">6–15h</option>
+            <option value="16+">16h+</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <select id="overlayCategorySelect" class="form-select" style="background:#111; color:#fff; border:1px solid rgba(255,255,255,0.04)">
+            <option value="">Categoria</option>
+            <!-- options inserted by JS -->
+          </select>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 justify-content-end">
+        <button class="btn btn-outline-light" onclick="resetOverlay()">Limpar</button>
+        <button class="btn" style="background:linear-gradient(90deg,var(--purple-1),var(--purple-2)); color:#fff" onclick="applyOverlaySearch()">Pesquisar</button>
+      </div>
+    </div>
+  </div>
+
+
+
+ 
+  <div class="bubble" style="width:30px;height:30px;left:10%; animation-delay:0s;"></div>
+<div class="bubble" style="width:50px;height:50px;left:30%; animation-delay:5s;"></div>
+<div class="bubble" style="width:20px;height:20px;left:70%; animation-delay:2s;"></div>
+
+ 
+  <!-- MAIN CONTENT -->
+  <div class="container-main">
+    <!-- We'll render 10 carousels (sections) -->
+    <!-- Each section has data-cat attribute matching category key -->
+    <!-- Using the same images you already used (reused across sections) -->
+    <div id="allSections">
+   <!-- Programação -->
+<div class="catalog-section fade-in" data-cat="programacao">
+  <div class="carousel-title">Programação</div>
+  <div class="carousel-content">
+    <a href="csspag.html" class="carousel-item-card">
+      <img src="https://i0.wp.com/cardbiss.com/wp-content/uploads/2022/09/html-css-%D0%B2%D0%B0%D0%BB%D0%B8%D0%B4%D0%B0%D1%86%D0%B8%D1%8F-1.jpg?ssl=1" alt="HTML & CSS">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">HTML & CSS Avançado</div>
+        <div class="card-meta">10h • Intermediário</div>
+      </div>
+    </a>
+
+    <a href="javascriptModerno.html" class="carousel-item-card">
+      <img src="https://th.bing.com/th/id/OIP.BOKMsJuO_kF1JyZuGGGGdwHaEK?w=301&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="JavaScript">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">JavaScript Moderno</div>
+        <div class="card-meta">12h • Intermediário</div>
+      </div>
+    </a>
+
+    <a href="PythonIniciante.html" class="carousel-item-card">
+      <img src="https://sempreupdate.com.br/wp-content/uploads/2023/03/pacote-python-malicioso-escapa-da-deteccao-e-roubar-dados-scaled.jpg" alt="Python">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Python para Iniciantes</div>
+        <div class="card-meta">8h • Iniciante</div>
+      </div>
+    </a>
+
+    <a href="nodejs.html" class="carousel-item-card">
+      <img src="https://thecodebytes.com/wp-content/webpc-passthru.php?src=https://thecodebytes.com/wp-content/uploads/2022/10/what-is-express-in-node-1.png&nocache=1" alt="Node.js">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Node.js Essencial</div>
+        <div class="card-meta">10h • Intermediário</div>
+      </div>
+    </a>
+
+    <a href="C++.html" class="carousel-item-card">
+      <img src="https://reviewsreporter.com/wp-content/uploads/2022/08/CPlusPlus1-1.jpg" alt="C++">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">C++ Básico</div>
+        <div class="card-meta">9h • Iniciante</div>
+      </div>
+    </a>
+
+    <a href="Java.html" class="carousel-item-card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.WaCOgSUgMm-RNN1PhMBPWgHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Java">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Java Completo</div>
+        <div class="card-meta">15h • Avançado</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+
+<!-- Design -->
+<div class="catalog-section fade-in" data-cat="design">
+  <div class="carousel-title">Design</div>
+  <div class="carousel-content">
+    <a href="pagina-photoshop.html" class="carousel-item-card">
+      <img src="https://www.creativosonline.org/wp-content/uploads/2024/02/adobe-photoshop-1.jpg" alt="Photoshop">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Adobe Photoshop</div>
+        <div class="card-meta">12h • Intermediário</div>
+      </div>
+    </a>
+    <a href="pagina-illustrator.html" class="carousel-item-card">
+      <img src="https://i.ytimg.com/vi/wB4Jb0yzqhc/maxresdefault.jpg" alt="Illustrator">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Adobe Illustrator</div>
+        <div class="card-meta">10h • Intermediário</div>
+      </div>
+    </a>
+    <a href="pagina-figma.html" class="carousel-item-card">
+      <img src="https://th.bing.com/th/id/OIP.mViwOUvtzipXVHW8rWyGZAHaFj?w=237&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="Figma">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Figma UI/UX</div>
+        <div class="card-meta">8h • Iniciante</div>
+      </div>
+    </a>
+    <a href="pagina-canva.html" class="carousel-item-card">
+      <img src="https://roastbrief.com.mx/wp-content/uploads/2023/08/canva.webp" alt="Canva">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Canva Básico</div>
+        <div class="card-meta">6h • Iniciante</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- Marketing -->
+<div class="catalog-section fade-in" data-cat="marketing">
+  <div class="carousel-title">Marketing</div>
+  <div class="carousel-content">
+    <a href="pagina-marketing-digital.html" class="carousel-item-card">
+      <img src="https://marketingdigitallocal.pt/wp-content/uploads/2021/08/digital-marketing-4111002_1280.jpg" alt="Marketing Digital">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Marketing Digital</div>
+        <div class="card-meta">8h • Iniciante</div>
+      </div>
+    </a>
+    <a href="pagina-seo.html" class="carousel-item-card">
+      <img src="https://img.freepik.com/premium-vector/seo-search-engine-optimization-concept-vector-illustration_185038-486.jpg?w=1800" alt="SEO Avançado">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">SEO Avançado</div>
+        <div class="card-meta">10h • Intermediário</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- Business -->
+<div class="catalog-section fade-in" data-cat="business">
+  <div class="carousel-title">Business</div>
+  <div class="carousel-content">
+    <a href="pagina-gestao-projetos.html" class="carousel-item-card">
+      <img src="https://eprconsultoria.com.br/wp-content/uploads/2020/08/Gestao-de-projetos_CARD.png" alt="Gestão de Projetos">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Gestão de Projetos</div>
+        <div class="card-meta">12h • Intermediário</div>
+      </div>
+    </a>
+    <a href="pagina-empreendedorismo.html" class="carousel-item-card">
+      <img src="https://apresto.com.br/wp-content/uploads/2024/06/e5d40ce6-12ec-4597-86ea-32c0eee0ddb0.webp" alt="Empreendedorismo">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Empreendedorismo</div>
+        <div class="card-meta">10h • Iniciante</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- Inglês -->
+<div class="catalog-section fade-in" data-cat="ingles">
+  <div class="carousel-title">Inglês</div>
+  <div class="carousel-content">
+    <a href="pagina-ingles-basico.html" class="carousel-item-card">
+      <img src="https://img.freepik.com/vetores-premium/ilustracao-do-conceito-de-aula-de-ingles_277904-10036.jpg" alt="Inglês Básico">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Inglês Básico</div>
+        <div class="card-meta">15h • Iniciante</div>
+      </div>
+    </a>
+    <a href="pagina-ingles-conversacao.html" class="carousel-item-card">
+      <img src="https://planetschool.com.br/wp-content/uploads/2023/06/Como_aprender_conversacao_em_ingles_.png" alt="Inglês Conversação">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Inglês Conversação</div>
+        <div class="card-meta">12h • Intermediário</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- Inteligência Artificial -->
+<div class="catalog-section fade-in" data-cat="ia">
+  <div class="carousel-title">Inteligência Artificial</div>
+  <div class="carousel-content">
+    <a href="pagina-ia-iniciantes.html" class="carousel-item-card">
+      <img src="https://ia-meta.com/wp-content/uploads/2025/04/Iniciacao-IA.webp" alt="IA para Iniciantes">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">IA para Iniciantes</div>
+        <div class="card-meta">10h • Iniciante</div>
+      </div>
+    </a>
+    <a href="pagina-machine-learning.html" class="carousel-item-card">
+      <img src="https://miro.medium.com/v2/resize:fit:1358/1*cG6U1qstYDijh9bPL42e-Q.jpeg" alt="Machine Learning">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Machine Learning</div>
+        <div class="card-meta">14h • Intermediário</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- Desenvolvimento Web -->
+<div class="catalog-section fade-in" data-cat="webdev">
+  <div class="carousel-title">Desenvolvimento Web</div>
+  <div class="carousel-content">
+    <a href="pagina-frontend-moderno.html" class="carousel-item-card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.NUGG9R_RVAscjiHnu1KFBQHaH0?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Frontend Moderno">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Frontend Moderno</div>
+        <div class="card-meta">12h • Intermediário</div>
+      </div>
+    </a>
+    <a href="pagina-backend-node.html" class="carousel-item-card">
+      <img src="https://repository-images.githubusercontent.com/890957819/027a65fb-a0b0-46f2-989e-f6a55a656555" alt="Backend Node.js">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Backend Node.js</div>
+        <div class="card-meta">15h • Intermediário</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- Mobile -->
+<div class="catalog-section fade-in" data-cat="mobile">
+  <div class="carousel-title">Mobile</div>
+  <div class="carousel-content">
+    <a href="pagina-android.html" class="carousel-item-card">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.wcwBInT3RnY1-aGbEgRDTAHaFw?w=2560&h=1992&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Android App">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Desenvolvimento Android</div>
+        <div class="card-meta">12h • Intermediário</div>
+      </div>
+    </a>
+    <a href="pagina-ios.html" class="carousel-item-card">
+      <img src="https://softwaremyanmar.com/Themes/images/pages/SM_IOS_Development.jpg" alt="iOS App">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Desenvolvimento iOS</div>
+        <div class="card-meta">14h • Intermediário</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- Banco de Dados -->
+<div class="catalog-section fade-in" data-cat="bancodedados">
+  <div class="carousel-title">Banco de Dados</div>
+  <div class="carousel-content">
+    <a href="pagina-sql-basico.html" class="carousel-item-card">
+      <img src="https://facialix.com/wp-content/uploads/2023/10/curso-sql-bases-de-datos-1024x576.jpg" alt="SQL Básico">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">SQL Básico</div>
+        <div class="card-meta">10h • Iniciante</div>
+      </div>
+    </a>
+    <a href="pagina-nosql.html" class="carousel-item-card">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.kJaz2yGOMLAkhrdikvoegQHaEL?rs=1&pid=ImgDetMain&o=7&rm=3" alt="NoSQL">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">NoSQL Moderno</div>
+        <div class="card-meta">12h • Intermediário</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- Games -->
+<div class="catalog-section fade-in" data-cat="games">
+  <div class="carousel-title">Games</div>
+  <div class="carousel-content">
+    <a href="pagina-unity.html" class="carousel-item-card">
+      <img src="https://academy.satellasoft.com/api/getJpg/?img=https://academy.satellasoft.com/img/thumbs/020/thumb-crie-jogos-na-unity-3d-introduo6150bb7d58f34.webp" alt="Desenvolvimento de Jogos">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Unity para Jogos</div>
+        <div class="card-meta">15h • Intermediário</div>
+      </div>
+    </a>
+    <a href="pagina-game-design.html" class="carousel-item-card">
+      <img src="https://th.bing.com/th/id/R.9a7a59e474b4b1fceb566ea1267d96e5?rik=AY9dr0rcDdSCUQ&pid=ImgRaw&r=0" alt="Game Design">
+      <div class="card-info" style="padding:8px; background: rgba(0,0,0,0.3);">
+        <div class="card-title">Game Design</div>
+        <div class="card-meta">12h • Intermediário</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+
+<!-- ESTATÍSTICAS -->
+<div class="container-main text-center my-5">
+  <div class="row g-4">
+    <div class="col-md-4">
+      <h2 class="stat-number">1200+</h2>
+      <p>Cursos</p>
+    </div>
+    <div class="col-md-4">
+      <h2 class="stat-number">15+</h2>
+      <p>Categorias</p>
+    </div>
+    <div class="col-md-4">
+      <h2 class="stat-number">50k+</h2>
+      <p>Alunos</p>
+    </div>
+  </div>
+</div>
+
+<!-- CARDS DE DICAS / NOVIDADES -->
+<div class="container-main my-5">
+  <h3 class="mb-3">Dicas e Novidades</h3>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="tip-card p-3">
+        <h5>Dica do dia</h5>
+        <p>Aprenda JavaScript 10 minutos por dia para manter a consistência.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="tip-card p-3">
+        <h5>Novidade</h5>
+        <p>Em breve: curso de Python Avançado com projetos reais!</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="tip-card p-3">
+        <h5>Comunidade</h5>
+        <p>Participe da nossa comunidade e troque experiências com outros alunos.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RODAPÉ -->
+<footer class="text-center py-5 mt-5" style="background:#141217; color:#9aa0ad;">
+  <p>SwapTech &copy; 2025 • Todos os direitos reservados</p>
+  <p>Conecte-se: 
+    <i class="bi bi-twitter mx-1"></i> 
+    <i class="bi bi-facebook mx-1"></i> 
+    <i class="bi bi-instagram mx-1"></i>
+  </p>
+</footer>
+
+<!-- ESTILO CSS ADICIONAL -->
+<style>
+  .stat-number {
+    color: #a855f7;
+    font-size: 2.5rem;
+    font-weight: 700;
+  }
+
+  .tip-card {
+    background: #18181c;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .tip-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(168,85,247,0.2);
+  }
+  .tip-card h5 {
+    color: #a855f7;
+    margin-bottom: 6px;
+  }
+  .tip-card p {
+    font-size: 0.95rem;
+    color: #eef0fb;
+  }
+</style>
+
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // categories list (matching the sections' data-cat)
+    const categories = [
+      { key: 'todos', label: 'Todos' },
+      { key: 'programacao', label: 'Programação' },
+      { key: 'design', label: 'Design' },
+      { key: 'marketing', label: 'Marketing' },
+      { key: 'business', label: 'Business' },
+      { key: 'ingles', label: 'Inglês' },
+      { key: 'ia', label: 'Inteligência Artificial' },
+      { key: 'webdev', label: 'Desenvolvimento Web' },
+      { key: 'mobile', label: 'Mobile' },
+      { key: 'bancodedados', label: 'Banco de Dados' },
+      { key: 'games', label: 'Games' }
+    ];
+
+    // populate dropdown and overlay select
+    const dropdown = document.getElementById('categoriesDropdown');
+    const overlaySelect = document.getElementById('overlayCategorySelect');
+    categories.forEach(c => {
+      if(c.key === 'todos') return; // already added
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = '#';
+      a.className = 'dropdown-item cat-select';
+      a.dataset.cat = c.key;
+      a.innerText = c.label;
+      li.appendChild(a);
+      dropdown.appendChild(li);
+
+      // overlay select
+      const opt = document.createElement('option');
+      opt.value = c.key;
+      opt.innerText = c.label;
+      overlaySelect.appendChild(opt);
+    });
+
+    // filter function: show only selected category (A behavior)
+    function showCategory(catKey){
+      const allSections = document.querySelectorAll('.catalog-section');
+      allSections.forEach(sec=>{
+        if(catKey === 'todos' || sec.dataset.cat === catKey){
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+      
+    }
+
+    // attach listeners to dropdown items
+    document.querySelectorAll('.cat-select').forEach(el=>{
+      el.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const cat = el.dataset.cat;
+        // close dropdown via bootstrap
+        const dropdownEl = bootstrap.Dropdown.getInstance(el.closest('.dropdown')) || new bootstrap.Dropdown(el.closest('.dropdown'));
+        try { dropdownEl.hide(); } catch(e){/* ignore */ }
+        showCategory(cat);
+      });
+    });
+
+    // overlay search apply
+    function openSearch(){ document.getElementById('searchOverlay').classList.add('active'); document.getElementById('overlaySearchInput').focus(); }
+    function closeSearch(){ document.getElementById('searchOverlay').classList.remove('active'); }
+
+    function resetOverlay(){
+      document.getElementById('overlaySearchInput').value = '';
+      document.getElementById('overlayLevel').value = '';
+      document.getElementById('overlayDuration').value = '';
+      document.getElementById('overlayCategorySelect').value = '';
+    }
+
+    function applyOverlaySearch(){
+      const q = document.getElementById('overlaySearchInput').value.trim().toLowerCase();
+      const level = document.getElementById('overlayLevel').value;
+      const dur = document.getElementById('overlayDuration').value;
+      const cat = document.getElementById('overlayCategorySelect').value;
+
+      // if a category selected in overlay, show that category (A behavior)
+      if(cat){
+        closeSearch();
+        showCategory(cat);
+        return;
+      }
+
+      // otherwise, do a simple search: show sections that contain images/titles matching query
+      // since cards are images only in this implementation, we'll match using category labels and section titles
+      if(q || level || dur){
+        const allSections = document.querySelectorAll('.catalog-section');
+        allSections.forEach(sec=>{
+          const title = sec.querySelector('.carousel-title').innerText.toLowerCase();
+          const matches = title.includes(q) || (q === '' && true);
+          if(matches) sec.classList.remove('hidden'); else sec.classList.add('hidden');
+        });
+        closeSearch();
+        window.scrollTo({ top: 120, behavior: 'smooth' });
+        return;
+      }
+
+      // if no filters applied, just close
+      closeSearch();
+    }
+
+    // init: show all (default)
+    showCategory('todos');
+
+    // optional: support keyboard shortcuts
+    document.addEventListener('keydown', (e)=>{
+      if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){ // ctrl/cmd + k to open search
+        e.preventDefault();
+        openSearch();
+      }
+    });
+  </script>
+</body>
+</html>
+

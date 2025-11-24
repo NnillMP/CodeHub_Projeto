@@ -1,0 +1,50 @@
+body {
+  background-color: #121212;
+  color: #f5f5f5;
+}
+
+header h1,
+.editor-header,
+.preview-header,
+.instructions h2,
+.apostila h2,
+.apostila h3 {
+  color: #90caf9;
+}
+
+button,
+.tab-button {
+  background-color: #1f1f1f;
+  color: #f5f5f5;
+  border: 1px solid #333;
+}
+
+button:hover,
+.tab-button:hover {
+  background-color: #333;
+}
+
+.btn-download {
+  background-color: #90caf9;
+  color: #121212;
+}
+
+.code-editor,
+.preview,
+.instructions,
+.apostila,
+.tab-content {
+  background-color: #1e1e1e;
+  color: #f5f5f5;
+}
+
+textarea {
+  background-color: #121212;
+  color: #f5f5f5;
+  border: 1px solid #333;
+}
+
+footer {
+  background-color: #1e1e1e;
+  color: #b0bec5;
+}

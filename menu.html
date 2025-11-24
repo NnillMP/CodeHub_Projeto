@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CodeHub — Login / Cadastro</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font (opcional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-dark: #25252f;
+      --purple-600: #7c3aed;
+      --purple-700: #7c3aed;
+      --glass-bg: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.12);
+    }
+
+    html,body, input, .form-control {
+      height:100%;
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", arial;
+      background: linear-gradient(180deg, #1f1b25 0%, #07070a 100%);
+      color: #e9e7ff;
+    }
+
+    /* Container split-screen */
+    .split-container{
+      min-height: 100vh;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    /* LEFT - imagem */
+  .left-pane {
+    flex: 1;
+    min-height: 100vh;              /* garante altura total da tela */
+    background-image: url('https://images.unsplash.com/photo-1607799279861-4dd421887fb3?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cHJvZ3JhbWElQzMlQTclQzMlQTNvfGVufDB8fDB8fHww');
+    background-size: cover;          /* cobre toda a div, mantendo proporção */
+    background-position: center center; /* centraliza vertical e horizontal */
+    background-repeat: no-repeat;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;                     /* remove padding que pode cortar a imagem */
+}
+
+/* Overlay roxo sutil por cima da imagem (opcional, deixa visual mais moderno) */
+.left-pane::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(153, 98, 255, 0.55) 0%, rgba(10,10,10,0.35) 70%);
+    z-index: 1;
+}
+
+/* Conteúdo dentro da left-pane precisa ter z-index maior que overlay */
+.left-content {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+    text-align: left;
+    color: #fff;
+}
+
+
+    .left-content h2{
+      font-size: clamp(24px, 3.4vw, 34px);
+      margin:0 0 12px;
+      color: #fff;
+      font-weight:700;
+    }
+
+    .left-content p{
+      color: rgba(255,255,255,0.92);
+      margin:0;
+      line-height:1.45;
+      opacity:0.95;
+    }
+
+    /* RIGHT - form glass */
+    .right-pane{
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 40px;
+    }
+
+    .glass-card{
+      width:100%;
+      max-width: 480px;
+      padding: 28px;
+      border-radius: 16px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      -webkit-backdrop-filter: blur(10px) saturate(120%);
+      backdrop-filter: blur(10px) saturate(120%);
+      color: #fff;
+    }
+
+    /* tabs */
+    .nav-tabs .nav-link{
+      color: rgba(255,255,255,0.8);
+      background: transparent;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      margin-right: 8px;
+    }
+    .nav-tabs .nav-link.active{
+      background: linear-gradient(90deg,var(--purple-600), var(--purple-700));
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(111,66,193,0.18);
+    }
+
+    .form-label { color: rgba(255,255,255,0.85); }
+    .form-control{
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      transition: box-shadow .18s, border-color .18s;
+    }
+    .form-control::placeholder { color: rgba(255,255,255,0.45); }
+    .form-control:focus{
+      outline: none;
+      border-color: rgba(111,66,193,0.95);
+      box-shadow: 0 6px 18px rgba(111,66,193,0.12);
+      background: rgba(255,255,255,0.04);
+      color:white;
+    }
+
+    .btn-primary{
+      background: linear-gradient(90deg,var(--purple-600), var(--purple-700));
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight:600;
+      box-shadow: 0 8px 20px rgba(111,66,193,0.18);
+    }
+    .btn-primary:hover{
+      transform: translateY(-1px);
+    }
+
+    .small-muted{
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+    }
+
+    .form-footer{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 12px;
+      margin-top:12px;
+    }
+
+    /* responsive: on small screens stack vertically (imagem em cima, form embaixo) */
+    @media (max-width: 991.98px){
+      .split-container{
+        flex-direction: column;
+      }
+      .left-pane, .right-pane{
+        flex: none;
+        width:100%;
+        min-height: 38vh;
+      }
+      .left-pane{
+        padding: 28px;
+      }
+      .right-pane{
+        padding: 28px;
+        display:flex;
+        justify-content:center;
+      }
+      .glass-card{
+        margin-top: -40px; /* flutua um pouco sobre a imagem para efeito visual */
+        box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+      }
+    }
+
+    /* tiny screens */
+    @media (max-width: 420px){
+      .glass-card{
+        padding: 20px;
+        border-radius: 12px;
+      }
+      .nav-tabs .nav-link{ padding:8px 12px; font-size:0.9rem; }
+    }
+
+    /* Remove a linha padrão das abas */
+.nav-tabs {
+  border-bottom: none !important;
+  justify-content: center;
+  margin-bottom: 1.3rem;
+}
+
+/* Deixa as abas flutuando, com mais espaço */
+.nav-tabs .nav-link {
+  border: none !important;
+  margin-top: 0.5rem;
+  padding: 10px 20px;
+}
+
+/* Aba ativa completamente destacada */
+.nav-tabs .nav-link.active {
+  border: none !important;
+  transform: translateY(-4px); /* levanta um pouco */
+  transition: 0.2s ease;
+}
+
+/* Remove qualquer linha sobrando atrás das abas */
+.nav-tabs .nav-item.show .nav-link,
+.nav-tabs .nav-link.active {
+  border-bottom: none !important;
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="split-container">
+
+    <!-- LEFT: imagem / ilustração (fundo) -->
+    <aside class="left-pane">
+      <div class="left-content">
+        <h2>CodeHub</h2>
+        <p>
+          O CodeHub é o seu ambiente central para desenvolvimento: organize seus projetos, aprimore suas habilidades e explore um ecossistema pensado para quem vive tecnologia.
+Produtividade, colaboração e código — tudo em um único hub.
+        </p>
+      </div>
+    </aside>
+
+    <!-- RIGHT: formulário em glass card com abas -->
+    <main class="right-pane">
+      <div class="glass-card">
+
+        <!-- Nav tabs -->
+        <ul class="nav nav-tabs mb-3" role="tablist" id="authTabs">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-login" type="button" onclick="showForm('login')">Login</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-signup" type="button" onclick="showForm('signup')">Cadastro</button>
+          </li>
+        </ul>
+
+        <!-- LOGIN -->
+        <form id="form-login" autocomplete="on">
+          <h3 class="mb-3 text-center fw-bold">Bem-vindo de volta</h3>
+
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">E-mail</label>
+            <input id="loginEmail" type="email" class="form-control" placeholder="seu@exemplo.com" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="loginPass" class="form-label">Senha</label>
+            <input id="loginPass" type="password" class="form-control" placeholder="••••••••" required>
+          </div>
+
+          <div class="form-footer">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="rememberMe">
+              <label class="form-check-label small-muted" for="rememberMe">Lembrar-me</label>
+            </div>
+            <a href="#" class="small-muted" style="text-decoration:underline;" onclick="window.location.href='esqueci-senha.html'">Esqueci a senha</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 mt-3">Entrar</button>
+          <div class="text-center mt-3 small-muted">ou entre com</div>
+
+          <div class="d-flex gap-2 mt-3">
+            <button type="button" class="btn btn-outline-light w-100" style="border-radius:10px;">GitHub</button>
+            <button type="button" class="btn btn-outline-light w-100" style="border-radius:10px;">Google</button>
+          </div>
+        </form>
+
+        <!-- SIGNUP -->
+        <form id="form-signup" class="d-none" autocomplete="on">
+          <h3 class="mb-3 text-center fw-bold">Criar sua conta</h3>
+
+          <div class="mb-3">
+            <label for="signupName" class="form-label">Nome</label>
+            <input id="signupName" type="text" class="form-control" placeholder="Seu nome completo" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="signupEmail" class="form-label">E-mail</label>
+            <input id="signupEmail" type="email" class="form-control" placeholder="seu@exemplo.com" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="signupPass" class="form-label">Senha</label>
+            <input id="signupPass" type="password" class="form-control" placeholder="Crie uma senha forte" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="signupConfirm" class="form-label">Confirmar senha</label>
+            <input id="signupConfirm" type="password" class="form-control" placeholder="Repita a senha" required>
+          </div>
+
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="termsCheck" required>
+            <label class="form-check-label small-muted" for="termsCheck">Aceito os termos e políticas do CodeHub</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 mt-2">Cadastrar</button>
+          <div class="text-center mt-3 small-muted">ou se cadastre com</div>
+
+          <div class="d-flex gap-2 mt-3">
+            <button type="button" class="btn btn-outline-light w-100" style="border-radius:10px;">GitHub</button>
+            <button type="button" class="btn btn-outline-light w-100" style="border-radius:10px;">Google</button>
+          </div>
+        </form>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Bootstrap JS (opcional para componentes) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+   
+  // Alterna visibilidade entre login e signup
+  function showForm(name) {
+    const loginForm = document.getElementById('form-login');
+    const signForm = document.getElementById('form-signup');
+    const tabLogin = document.getElementById('tab-login');
+    const tabSign = document.getElementById('tab-signup');
+
+    if (name === 'login') {
+      loginForm.classList.remove('d-none');
+      signForm.classList.add('d-none');
+      tabLogin.classList.add('active');
+      tabSign.classList.remove('active');
+    } else {
+      loginForm.classList.add('d-none');
+      signForm.classList.remove('d-none');
+      tabLogin.classList.remove('active');
+      tabSign.classList.add('active');
+    }
+  }
+
+  // Cadastro
+document.getElementById("form-signup").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("signupName").value;
+  const email = document.getElementById("signupEmail").value;
+  const password = document.getElementById("signupPass").value;
+  const confirmPassword = document.getElementById("signupConfirm").value;
+
+  if (password !== confirmPassword) {
+    alert("As senhas não coincidem!");
+    return;
+  }
+
+  try {
+    const res = await fetch("http://localhost:3000/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, password, confirmPassword })
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      alert(data.error || "Erro no cadastro");
+    } else {
+      alert("Cadastro realizado com sucesso!");
+      showForm("login"); // volta para tela de login
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Erro de conexão com o servidor");
+  }
+});
+
+// Login
+document.getElementById("form-login").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPass").value;
+
+  try {
+    const res = await fetch("http://localhost:3000/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      alert(data.error || "Erro no login");
+    } else {
+      localStorage.setItem("token", data.token);
+      // Exemplo: redirecionar para outra página
+      // window.location.href = "inicio.html";
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Erro de conexão com o servidor");
+  }
+
+  // Verificar se a senha é igual a senha cadastrada.
+});
+document.getElementById("form-login").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPass").value;
+
+  try {
+    const res = await fetch("http://localhost:3000/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      alert(data.error || "Erro no login");
+      return; // não redireciona se falhar
+    }
+
+    localStorage.setItem("token", data.token);
+    window.location.href = "./sutech/inicio.html"; // só aqui, com sucesso
+  } catch (err) {
+    console.error(err);
+    alert("Erro de conexão com o servidor");
+  }
+});
+</script>
+</body>
+</html>

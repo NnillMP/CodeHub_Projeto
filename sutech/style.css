@@ -1,0 +1,158 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(to bottom, #1a3d1d, #0a160a);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    background-color: #111;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #2a6e2a;
+    border-radius: 5px;
+    background-color: #1a3d1d;
+    color: white;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #2a6e2a;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.links a {
+    color: #5fc25f;
+    text-decoration: none;
+}
+/* Resetando padrões de margin e padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Estilos do body */
+body {
+    display: flex;
+    background-color: #000;
+    color: white;
+}
+
+/* Estilo do menu lateral */
+.sidebar {
+    width: 250px;
+    background-color: #0a0a0a;
+    padding: 20px;
+    height: 100vh;
+}
+
+.sidebar h2 {
+    color: #00ff00;
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.sidebar ul li:hover {
+    color: #00ff00;
+}
+
+/* Estilos da área de conteúdo */
+.content {
+    flex: 1;
+    padding: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.grid img {
+    width: 80%;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.grid img:hover {
+    transform: scale(1.05);
+}
+
+/* Seção extra */
+.extra-content {
+    margin-top: 30px;
+}
+
+.articles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.article {
+    background-color: #1a1a1a;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+}
+
+.article h3 {
+    color: #00ff00;
+    margin-bottom: 10px;
+}
+
+.article p {
+    font-size: 14px;
+    color: #ccc;
+}
+
+/* Rodapé */
+footer {
+    margin-top: 30px;
+    padding: 10px;
+    text-align: center;
+    background-color: #0a0a0a;
+    color: white;
+    font-size: 14px;
+}

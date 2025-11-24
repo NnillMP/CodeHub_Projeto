@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwapTech — Plataforma de Tecnologia</title>
+  
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome para ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root{
+      --bg:#1f1f26;
+      --panel:#272731;
+      --muted:#9aa0ad;
+      --purple-1:#8b5cf6;
+      --purple-2:#8b5cf6;
+    }
+
+    body,html {
+      background: radial-gradient(1100px 600px at 10% 10%, rgba(100, 41, 196, 0.035), transparent 8%), var(--bg);
+      color: #eef0fb;
+      font-family: "Inter", system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      overflow-x: hidden;
+    }
+
+    /* Top-bar */
+    .top-bar {
+      background-color: #0c0913;
+      border-bottom: 2px solid var(--border-light);
+      height: 60px;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .top-bar .logo {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    .top-bar .nav-link {
+      color: var(--text-primary);
+      margin-left: 20px;
+    }
+
+    .top-bar .nav-link:hover {
+      color: var(--accent);
+    }
+
+    .top-bar .btn-accent {
+      background-color: var(--accent);
+      border: none;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .top-bar .btn-accent:hover {
+      background-color: #922ed0;
+    }
+
+/* Sidebar GitHub-like melhorada */
+.sidebar {
+  background-color: var(--bg-sidebar);
+  min-width: 240px;
+  height: 100vh;
+  position: fixed;
+  top: 60px;
+  left: 0;
+  padding: 20px;
+  border-right: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  border-radius: 0 15px 15px 0;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.3);
+}
+
+.sidebar-header h6 {
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 8px; /* próximo dos links */
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.sidebar .nav-link {
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: all 0.2s ease-in-out;
+  margin-bottom: 4px;
+}
+
+.sidebar .nav-link i {
+  margin-right: 12px;
+  font-size: 1.1rem;
+  width: 22px;
+  text-align: center;
+}
+
+.sidebar .nav-link.active {
+  background-color: rgba(168, 85, 247, 0.2);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: inset 2px 0 var(--accent);
+}
+
+.sidebar .nav-link:hover {
+  background-color: rgba(168, 85, 247, 0.1);
+  color: var(--accent);
+  transform: translateX(3px);
+}
+
+.sidebar hr {
+  border-color: rgba(255,255,255,0.15);
+  margin: 15px 0;
+}
+
+.sidebar-footer h6 {
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.sidebar-footer .nav-link {
+  padding: 8px 12px;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 992px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    overflow-x: auto;
+    border-radius: 0;
+  }
+  .sidebar .nav-link {
+    padding: 8px;
+    font-size: 0.9rem;
+  }
+}
+
+    /* Main content */
+    .main-content {
+      margin-left: 240px;
+      padding: 40px;
+    }
+
+    /* Hero com background e animação */
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 80px 20px;
+      border-radius: 10px;
+      background: linear-gradient(rgba(30,30,47,0.85), rgba(30,30,47,0.85)),
+                  url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5NzA1NjB8MHwxfHNlYXJjaHwxfHx0ZWNobm9sb2d5JTIwY291cnNlfGVufDB8fHx8MTY5MDQ1NzI1Mw&ixlib=rb-4.0.3&q=80&w=1080') no-repeat center center;
+      background-size: cover;
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      overflow: hidden;
+    }
+
+    .hero h1, .hero p, .hero .btn-accent {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeSlideUp 1s forwards;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      animation-delay: 0.2s;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      animation-delay: 0.5s;
+    }
+
+   .hero .btn-accent {
+  font-size: 1.1rem;
+  padding: 10px 25px;
+  animation-delay: 0.8s;
+  background-color: var(--accent); /* fundo lilás */
+  color: #fff; /* texto branco */
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5); /* sombra leve */
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.hero .btn-accent:hover {
+  background-color: #922ed0; /* lilás mais escuro no hover */
+  transform: translateY(-2px);
+}
+
+
+
+    @keyframes fadeSlideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .bio-section {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .bio-section strong {
+      color: var(--accent);
+    }
+
+    /* Mobile Responsivo */
+    @media (max-width: 992px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        overflow-x: auto;
+        border-radius: 0;
+      }
+      .main-content {
+        margin-left: 0;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top-bar -->
+  <nav class="top-bar d-flex justify-content-between">
+    <div class="d-flex align-items-center">
+      <div class="logo">SwapTech</div>
+      <a href="#" class="nav-link">Comunidade</a>
+    </div>
+  </nav>
+
+ <!-- Sidebar estilo GitHub-like -->
+<div class="sidebar">
+  <div class="sidebar-header mb-3">
+  <h6 class="text-uppercase mb-1">Navegação</h6>
+</div>
+
+
+  <ul class="nav flex-column">
+    <li class="nav-item">
+      <a href="#" class="nav-link active">
+        <i class="fas fa-house"></i>
+        Dashboard
+        <span class="badge bg-accent ms-auto">3</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="../exem.html" class="nav-link">
+        <i class="fas fa-laptop-code"></i>
+        CodeHub
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="home.html" class="nav-link">
+        <i class="fas fa-book"></i>
+        Cursos
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="privacidade.html" class="nav-link">
+        <i class="fas fa-gear"></i>
+        Configurações
+      </a>
+    </li>
+    <li class="nav-item">
+      <a href="notificacoes.html" class="nav-link">
+        <i class="fas fa-bell"></i>
+        Notificações
+      </a>
+    </li>
+  </ul>
+
+  <hr class="my-3 border-light">
+
+  <div class="sidebar-footer">
+    <h6 class="text-uppercase text-muted mb-1">Conta</h6>
+    <a href="perfil.html" class="nav-link">
+      <i class="fas fa-user-circle"></i>
+      Perfil
+    </a>
+    <a href="../menu.html" class="nav-link">
+      <i class="fas fa-right-from-bracket"></i>
+      Sair
+    </a>
+  </div>
+</div>
+
+  <!-- Main content -->
+  <div class="main-content">
+    <div class="hero">
+      <h1>Bem-vindo à SwapTech</h1>
+      <p>A plataforma de streaming para cursos de tecnologia que conecta você aos melhores conteúdos e especialistas do mercado.</p>
+      <a href="home.html" class="btn btn-accent btn-lg">Comece Agora</a>
+    </div>
+
+    <div class="bio-section">
+      <p>
+        <strong>SwapTech</strong> é uma plataforma de aprendizado online dedicada a transformar a forma como você acessa conteúdos de tecnologia. Aqui, estudantes e profissionais encontram cursos atualizados em programação, desenvolvimento web, inteligência artificial, segurança cibernética e muito mais. Nosso objetivo é criar um espaço onde a educação tecnológica seja acessível, prática e inovadora, permitindo que você evolua no seu ritmo e conquiste novas oportunidades no mercado digital.
+      </p>
+      <p>
+        Com uma interface moderna, ferramentas de acompanhamento de progresso e uma comunidade engajada, a <strong>SwapTech</strong> combina tecnologia e ensino para oferecer uma experiência única de aprendizado.
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>

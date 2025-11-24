@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tecnologia da Informação - Swap Tech</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+  <style>
+    body {
+      margin: 0;
+      background-color: #000;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .main-content {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 200px;
+      background-color: #111;
+      padding: 20px;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .sidebar h2 {
+      color: white;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      padding: 10px 0;
+      cursor: pointer;
+      color: #ccc;
+    }
+
+    .sidebar ul li:hover {
+      color: white;
+    }
+
+    .content {
+      margin-left: 220px;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background-color: #1f1f1f;
+      border: none;
+      color: white;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .card-text {
+      color: #ccc;
+    }
+
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%;
+      padding-top: 25px;
+      height: 0;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    footer {
+      background-color: #1c1c1c;
+      color: #ccc;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="main-content">
+    <div class="sidebar">
+      <h2>SWAP TECH</h2>
+      <ul>
+        <li onclick="window.location.href='home.html'">🏠 Início</li>
+        <li onclick="window.location.href='pesquisar.html'">🔍 Pesquisar</li>
+        <li onclick="window.location.href='notificacoes.html'">🔔 Notificações</li>
+        <li onclick="window.location.href='reproducao.html'">🎥 Reprodução</li>
+        <li onclick="window.location.href='privacidade.html'">🔒 Privacidade</li>
+        <li onclick="window.location.href='perfil.html'">👤 Perfil</li>
+      </ul>
+    </div>
+
+    <div class="content">
+      <h2 class="mb-4">💻 Tecnologia da Informação</h2>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+        <!-- Card 1 -->
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">Tecnologia da Informação em 2 Minutos</h5>
+              <p class="card-text">Entenda rapidamente o que é TI e sua importância.</p>
+              <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/TM6ezL7VKck" frameborder="0" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 (Atualizado) -->
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">Como Começar na Carreira de TI Sem Experiência</h5>
+              <p class="card-text">Dicas práticas para iniciar sua jornada na área de Tecnologia da Informação.</p>
+              <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/a1KzdjO-b6U" frameborder="0" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">Introdução à Tecnologia da Informação</h5>
+              <p class="card-text">Conceitos básicos e fundamentais sobre TI.</p>
+              <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/pQ4gyiNaZ9w" frameborder="0" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">Tecnologia da Informação e Comunicação</h5>
+              <p class="card-text">Aplicações das TICs nos sistemas de informação.</p>
+              <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/AqsiIuHEq-Q" frameborder="0" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">O que é Tecnologia da Informação?</h5>
+              <p class="card-text">Uma visão geral sobre o campo da TI.</p>
+              <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/PuwydNmz5QQ" frameborder="0" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">Tecnologia da Informação Aplicada à Educação</h5>
+              <p class="card-text">Como a TI pode ser utilizada no contexto educacional.</p>
+              <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/N-Dp5khMLZQ" frameborder="0" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Swap Tech - Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>

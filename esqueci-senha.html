@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CodeHub — Esqueci a Senha</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-dark: #101015;
+      --purple-600: #7c3aed;
+      --purple-700: #7c3aed;
+      --glass-bg: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.12);
+    }
+    html,body, input, .form-control {
+      height:100%;
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", arial;
+      background: linear-gradient(180deg, #000000 0%, #07070a 100%);
+      color: #e9e7ff;
+    }
+    .split-container{ min-height: 100vh; display: flex; flex-direction: row; align-items: stretch; justify-content: center; }
+    .left-pane { flex: 1; min-height: 100vh; background-image: url('https://images.unsplash.com/photo-1607799279861-4dd421887fb3?fm=jpg&q=60&w=3000'); background-size: cover; background-position: center; background-repeat: no-repeat; position: relative; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .left-pane::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(145, 89, 250, 0.55) 0%, rgba(10,10,10,0.35) 70%); z-index: 1; }
+    .left-content { position: relative; z-index: 2; max-width: 520px; text-align: left; color: #fff; }
+    .left-content h2{ font-size: clamp(24px, 3.4vw, 34px); margin:0 0 12px; font-weight:700; }
+    .left-content p{ color: rgba(255,255,255,0.92); margin:0; line-height:1.45; opacity:0.95; }
+    .right-pane{ flex:1; display:flex; align-items:center; justify-content:center; padding: 40px; }
+    .glass-card{ width:100%; max-width: 480px; padding: 28px; border-radius: 16px; background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: 0 10px 30px rgba(0,0,0,0.6); backdrop-filter: blur(10px) saturate(120%); -webkit-backdrop-filter: blur(10px) saturate(120%); color: #fff; }
+    .form-label { color: rgba(255,255,255,0.85); }
+    .form-control{ background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: #fff; padding: 10px 12px; border-radius: 10px; transition: box-shadow .18s, border-color .18s; }
+    .form-control::placeholder { color: rgba(255,255,255,0.45); }
+    .form-control:focus{ outline: none; border-color: rgba(111,66,193,0.95); box-shadow: 0 6px 18px rgba(111,66,193,0.12); background: rgba(255,255,255,0.04); color:white; }
+    .btn-primary{ background: linear-gradient(90deg,var(--purple-600), var(--purple-700)); border: none; padding: 10px 14px; border-radius: 10px; font-weight:600; box-shadow: 0 8px 20px rgba(111,66,193,0.18); }
+    .btn-primary:hover{ transform: translateY(-1px); }
+    .small-muted{ color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="split-container">
+    <aside class="left-pane">
+      <div class="left-content">
+        <h2>CodeHub</h2>
+        <p>Recupere sua senha de forma rápida e segura. Digite seu e-mail e siga as instruções enviadas para redefinir sua senha.</p>
+      </div>
+    </aside>
+
+    <main class="right-pane">
+      <div class="glass-card">
+        <h3 class="mb-3 text-center fw-bold">Esqueci a senha</h3>
+        <form id="form-reset" autocomplete="on">
+          <div class="mb-3">
+            <label for="resetEmail" class="form-label">E-mail</label>
+            <input id="resetEmail" type="email" class="form-control" placeholder="seu@exemplo.com" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 mt-2">Enviar link de recuperação</button>
+          <div class="text-center mt-3 small-muted">
+            <a href="menu.html" style="text-decoration:underline;">Voltar ao login</a>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('form-reset').addEventListener('submit', async function(e){
+      e.preventDefault();
+      const email = document.getElementById('resetEmail').value;
+
+      try {
+        const res = await fetch("http://localhost:3000/api/auth/forgot-password", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          alert(data.error || "Erro ao enviar link de recuperação");
+        } else {
+          alert("Verifique seu email. Um link de recuperação foi enviado!");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Erro de conexão com o servidor");
+      }
+    });
+  </script>
+</body>
+</html>

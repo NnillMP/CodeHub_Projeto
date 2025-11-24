@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notificações — Roxo Dark Ultimate</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <style>
+    :root {
+      --purple-main: #8b5cf6;
+      --purple-dark: #6d28d9;
+      --neon: #b794f4;
+      --bg-dark: #0c0b10;
+      --bg-card: #181621;
+      --bg-hover: #221f30;
+      --border-color: #322c46;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #e5e5e5;
+      transition: background 0.3s ease;
+      font-family: "Inter", sans-serif;
+    }
+
+    /* Cards */
+    .notif-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px;
+      transition: .3s ease;
+      cursor: pointer;
+    }
+    .notif-card:hover {
+      background: var(--bg-hover);
+      border-color: var(--purple-main);
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 0 18px rgba(139,92,246,0.25);
+    }
+
+    .tag { padding: 3px 12px; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+    .tag-new { background: var(--purple-main); color: #fff; }
+    .tag-today { background: #10b981; color: #fff; }
+    .tag-suggest { background: #eab308; color: #000; }
+
+    /* Busca */
+    .search-box input {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: #fff;
+    }
+    .search-box input:focus {
+      border-color: var(--purple-main);
+      box-shadow: 0 0 0 .25rem rgba(139,92,246,.25);
+    }
+
+    /* Painel lateral */
+    #sidebar {
+      position: fixed;
+      left: -260px;
+      top: 0;
+      width: 260px;
+      height: 100%;
+      background: #14121a;
+      border-right: 2px solid var(--purple-main);
+      padding: 25px;
+      transition: .3s;
+      z-index: 9999;
+    }
+    #sidebar.active { left: 0; }
+    #sidebar h4 { color: var(--purple-main); }
+
+    /* Botão flutuante */
+    .fab {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--purple-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-size: 28px;
+      cursor: pointer;
+      transition: .25s;
+      box-shadow: 0 0 20px rgba(139,92,246,0.4);
+    }
+    .fab:hover { transform: scale(1.12); }
+
+    /* Modal */
+    .modal-content {
+      background-color: #181621;
+      border: 1px solid var(--purple-main);
+    }
+
+    /* Toggle tema */
+    .theme-toggle:hover { color: var(--purple-main); cursor: pointer; }
+  </style>
+  <style>
+    /* Neon Gaming Effect */
+    .neon-glow {
+      text-shadow: 0 0 10px var(--purple-main), 0 0 20px var(--purple-main);
+    }
+
+    .notif-card:hover h5 {
+      color: var(--purple-main);
+      text-shadow: 0 0 6px var(--purple-main);
+    }
+
+    /* Botão flutuante gaming */
+    .float-btn {
+      position: fixed;
+      right: 25px;
+      bottom: 25px;
+      background: var(--purple-main);
+      border: none;
+      padding: 14px 18px;
+      border-radius: 50%;
+      font-size: 1.6rem;
+      box-shadow: 0 0 15px var(--purple-main);
+      transition: .25s;
+    }
+
+    .float-btn:hover {
+      background: var(--purple-dark);
+      box-shadow: 0 0 25px var(--purple-main);
+      transform: scale(1.1);
+    }
+
+    /* Menu lateral estilo Twitch */
+    #sideMenu {
+      width: 230px;
+      height: 100vh;
+      background: #14121b;
+      position: fixed;
+      top: 0;
+      left: -230px;
+      transition: .4s;
+      padding-top: 80px;
+      border-right: 1px solid var(--border-color);
+      z-index: 999;
+    }
+    #sideMenu.active { left: 0; }
+
+    #sideMenu a {
+      color: #c7c7c7;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: .25s;
+    }
+    #sideMenu a:hover {
+      background: var(--bg-hover);
+      color: var(--purple-main);
+    }
+
+    .menu-toggle-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      font-size: 1.7rem;
+      cursor: pointer;
+      color: var(--purple-main);
+      z-index: 1000;
+      transition: .25s;
+    }
+    .menu-toggle-btn:hover { transform: scale(1.15); }
+  </style>
+
+</head>
+<body>
+
+<!-- Painel Lateral -->
+<div id="sidebar">
+  <h4 class="fw-bold mb-3"><i class="bi bi-sliders2-vertical me-2"></i>Menu</h4>
+  <p><a href="#" class="btn btn-outline-light btn-sm ms-3 mt-3 btn-back d-flex align-items-center gap-1" onclick="history.back()">
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-return-left" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/>
+</svg>
+  Voltar
+</a></p>
+  <p><a href="#" class="text-light text-decoration-none" onclick="resetFilters()">🔄 Resetar filtros</a></p>
+  <p><a href="#" class="text-light text-decoration-none" onclick="exportJSON()">📤 Exportar JSON</a></p>
+</div>
+
+<!-- Botão que abre painel -->
+<div class="fab" onclick="toggleSidebar()">
+  <i class="bi bi-menu-button-wide"></i>
+</div>
+
+
+
+<div class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-bell-fill me-2" style="color: var(--purple-main);"></i> Notificações</h2>
+
+    <div class="theme-toggle" onclick="toggleTheme()">
+      <i class="bi bi-moon-stars fs-4"></i>
+    </div>
+  </div>
+
+  <!-- Busca avançada -->
+  <div class="search-box mb-4">
+    <input type="text" class="form-control" placeholder="Buscar por título, tag ou conteúdo..." id="searchInput" onkeyup="searchNotifs()">
+  </div>
+
+  <!-- Filtros -->
+  <div class="mb-4 d-flex gap-2 flex-wrap">
+    <button class="btn btn-outline-light btn-sm" onclick="filterType('new')">Novas</button>
+    <button class="btn btn-outline-light btn-sm" onclick="filterType('today')">Hoje</button>
+    <button class="btn btn-outline-light btn-sm" onclick="filterType('suggest')">Sugestões</button>
+    <button class="btn btn-outline-light btn-sm" onclick="resetFilters()">Limpar Filtros</button>
+  </div>
+
+  <!-- Lista de Notificações -->
+  <div id="notifList">
+    <div class="notif-card mb-3" data-type="new" onclick="openModal('Atualização disponível', 'Uma nova atualização foi lançada com diversas melhorias na performance.')">
+      <div class="d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold mb-1">Atualização disponível</h5>
+        <span class="tag tag-new">Nova</span>
+      </div>
+      <p class="mb-0">Uma nova versão do app foi lançada.</p>
+    </div>
+
+    <div class="notif-card mb-3" data-type="today" onclick="openModal('Novo conteúdo adicionado', 'Foram adicionados novos cursos de IA, Mobile e Cloud.')">
+      <div class="d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold mb-1">Novo conteúdo adicionado</h5>
+        <span class="tag tag-today">Hoje</span>
+      </div>
+      <p class="mb-0">Veja os cursos recentes de IA e Mobile.</p>
+    </div>
+
+    <div class="notif-card mb-3" data-type="suggest" onclick="openModal('Sugestão de personalização', 'Você pode agora personalizar totalmente sua página inicial.')">
+      <div class="d-flex justify-content-between align-items-center">
+        <h5 class="fw-bold mb-1">Sugestão de personalização</h5>
+        <span class="tag tag-suggest">Sugestão</span>
+      </div>
+      <p class="mb-0">Personalize sua experiência na Swap Tech.</p>
+    </div>
+  </div>
+
+  <div class="text-center mt-4">
+    <button class="btn btn-outline-light" onclick="exportJSON()"><i class="bi bi-filetype-json me-1"></i> Exportar notificações</button>
+  </div>
+
+  <footer class="text-center mt-5 text-secondary">© 2025 Swap Tech — Todos os direitos reservados.</footer>
+</div>
+
+<!-- Modal Detalhes -->
+<div class="modal fade" id="notifModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content p-3">
+      <h4 id="modalTitle"></h4>
+      <p id="modalDesc" class="mt-2"></p>
+      <button class="btn btn-outline-light mt-3" data-bs-dismiss="modal">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function searchNotifs() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    document.querySelectorAll('.notif-card').forEach(card => {
+      card.style.display = card.innerText.toLowerCase().includes(input) ? '' : 'none';
+    });
+  }
+
+  function filterType(type) {
+    document.querySelectorAll('.notif-card').forEach(card => {
+      card.style.display = card.dataset.type === type ? '' : 'none';
+    });
+  }
+
+  function resetFilters() {
+    document.querySelectorAll('.notif-card').forEach(card => card.style.display = '');
+  }
+
+  function exportJSON() {
+    const data = [];
+    document.querySelectorAll('.notif-card').forEach(card => {
+      data.push({ title: card.querySelector('h5').innerText, message: card.querySelector('p').innerText, type: card.dataset.type });
+    });
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = "notificacoes.json";
+    a.click();
+  }
+
+  function toggleTheme() {
+    document.body.classList.toggle('light');
+  }
+
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('active');
+  }
+
+  function openModal(title, desc) {
+    document.getElementById('modalTitle').innerText = title;
+    document.getElementById('modalDesc').innerText = desc;
+    const modal = new bootstrap.Modal(document.getElementById('notifModal'));
+    modal.show();
+  }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Botão Menu Twitch -->
+<div class="menu-toggle-btn" onclick="toggleMenu()">
+  <i class="bi bi-list"></i>
+</div>
+
+<!-- Menu Lateral -->
+<div id="sideMenu">
+  <a href="../exem.html"><i class="bi bi-bell"></i> Editor</a>
+  <a href="privacidade.html"><i class="bi bi-gear"></i> Privacidade</a>
+  <a href="perfil.html"><i class="bi bi-person"></i> Perfil</a>
+  <a href="home.html"><i class="bi bi-door-open"></i> Sair</a>
+</div>
+
+<!-- Botão flutuante Gaming -->
+<button class="float-btn" onclick="alert('Ação rápida!')">
+  <i class="bi bi-lightning-charge-fill"></i>
+</button>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('sideMenu').classList.toggle('active');
+  }
+</script>
+
+</body>
+</html>
